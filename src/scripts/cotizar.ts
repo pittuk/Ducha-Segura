@@ -74,13 +74,20 @@ export function initCotizar(): void {
     if (hit) hit.checked = true;
   }
 
-  // Instalación: SOLO para kits/accesorios. Si hay un rebaje en el carrito, no aplica.
+  // Instalación: el check solo se ofrece si hay accesorios y ningún rebaje (ver Cart.instalMode).
   const instalBlock = document.getElementById('instalBlock');
+  const instalCheckWrap = document.getElementById('instalCheckWrap');
+  const instalNota = document.getElementById('instalNota');
+  const instalNotaMixta = document.getElementById('instalNotaMixta');
   const instalChk = document.getElementById('instalacionChk') as HTMLInputElement | null;
   const instalLine = document.getElementById('cotInstalLine');
   const instalAmount = document.getElementById('cotInstalAmount');
-  const offerInstal = !needsTina; // sin rebaje => kits/accesorios
-  if (instalBlock) instalBlock.style.display = offerInstal ? '' : 'none';
+  const mode = Cart.instalMode(items);
+  const offerInstal = mode === 'accesorios' || mode === 'mixto';
+  if (instalBlock) instalBlock.style.display = mode === 'oculto' ? 'none' : '';
+  if (instalCheckWrap) instalCheckWrap.style.display = offerInstal ? '' : 'none';
+  if (instalNota) instalNota.style.display = mode === 'mixto' ? 'none' : '';
+  if (instalNotaMixta) instalNotaMixta.style.display = mode === 'mixto' ? '' : 'none';
   if (!offerInstal && instalChk) instalChk.checked = false;
 
   const recomputeTotal = () => {

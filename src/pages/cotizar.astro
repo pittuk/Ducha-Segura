@@ -89,15 +89,19 @@ import { asset } from '../lib/asset';
               </div>
             </fieldset>
 
-            <!-- Instalación: solo para kits/accesorios (se oculta si hay un rebaje). -->
+            <!-- Instalación: visibilidad según el carrito (Cart.instalMode). Con rebaje se oculta todo. -->
             <fieldset class="cotizar__block" id="instalBlock" style="display:none">
               <legend class="cotizar__h">Instalación</legend>
-              <label class="cotizar__check">
-                <input type="checkbox" name="instalacion" id="instalacionChk" />
-                <span>Requiero instalación <strong>(+$30.000)</strong><small>Nuestro equipo instala el producto en tu domicilio.</small></span>
-              </label>
+              <!-- Wrapper porque .cotizar__check usa display:flex!important y no se puede ocultar directo. -->
+              <div id="instalCheckWrap" style="display:none">
+                <label class="cotizar__check">
+                  <input type="checkbox" name="instalacion" id="instalacionChk" />
+                  <span>Requiero instalación <strong>(+$30.000)</strong><small>Nuestro equipo instala los accesorios en tu domicilio.</small></span>
+                </label>
+              </div>
               <!-- Fuera del <label> a propósito: un link adentro togglearía el checkbox. -->
-              <p class="cotizar__nota">La instalación aplica solo a accesorios (barras, pisos, etc.). <strong>No aplica para los Kits de rebaje de tina.</strong> Si necesitas el rebaje instalado, cotiza el servicio <a href="/rebaje-de-tina">Rebaje de tina</a>, que ya trae envío e instalación incluidos.</p>
+              <p class="cotizar__nota" id="instalNota">La instalación aplica solo a accesorios (barras, pisos, etc.). <strong>No aplica para los Kits de rebaje de tina.</strong> Si necesitas el rebaje instalado, cotiza el servicio <a href="/rebaje-de-tina">Rebaje de tina</a>, que ya trae envío e instalación incluidos.</p>
+              <p class="cotizar__nota" id="instalNotaMixta" style="display:none">La instalación se cobra y aplica <strong>solo a los accesorios de tu cotización</strong> (barras, pisos, etc.). <strong>No incluye la instalación del Kit de rebaje de tina.</strong> Si necesitas el rebaje instalado, cotiza el servicio <a href="/rebaje-de-tina">Rebaje de tina</a>, que ya trae envío e instalación incluidos.</p>
             </fieldset>
 
             <fieldset class="cotizar__block">

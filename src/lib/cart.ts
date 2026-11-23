@@ -51,6 +51,19 @@ export function canBuy(cart: CartItem[]): boolean {
     cart.every(i => i.grupo === 'kit' || i.grupo === 'accesorio');
 }
 
+// Qué muestra el bloque "Instalación" en /cotizar:
+// - oculto: hay un rebaje (ya trae instalación incluida), aunque vaya con accesorios.
+// - solo-aviso: solo kits; no se ofrece el check, únicamente el aviso.
+// - accesorios: solo accesorios; se ofrece el check.
+// - mixto: kit + accesorio; se ofrece el check, aclarando que cubre solo el accesorio.
+export type InstalMode = 'oculto' | 'solo-aviso' | 'accesorios' | 'mixto';
+
+export function instalMode(cart: CartItem[]): InstalMode {
+  if (hasRebaje(cart)) return 'oculto';
+  if (!cart.some(i => i.grupo === 'accesorio')) return 'solo-aviso';
+  return cart.some(i => i.grupo === 'kit') ? 'mixto' : 'accesorios';
+}
+
 // Fallback para items viejos de localStorage sin `grupo`: se deriva del prefijo del id.
 export function deriveGrupo(id: string): Grupo {
   if (/^(reb|cfg|calc)-/.test(id)) return 'rebaje';
