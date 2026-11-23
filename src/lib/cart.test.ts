@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { addItem, removeItem, changeQty, subtotal, count, hasItem, hasRebaje, canBuy, deriveGrupo, type CartItem, type Grupo } from './cart';
+import { addItem, removeItem, changeQty, subtotal, count, hasItem, hasRebaje, canBuy, instalMode, deriveGrupo, type CartItem, type Grupo } from './cart';
 
 const base = { id: 'p1', name: 'Rebaje', variant: '40 cm', label: 'REBAJE 40', unitPrice: 229000, grupo: 'rebaje' as Grupo };
 
@@ -69,6 +69,17 @@ describe('canBuy', () => {
   });
   it('false si hay un rebaje', () => {
     expect(canBuy(addItem(addItem([], acc), reb))).toBe(false);
+  });
+});
+
+describe('instalMode', () => {
+  it('solo kit → solo aviso, sin check', () => { expect(instalMode(addItem([], kit))).toBe('solo-aviso'); });
+  it('solo accesorio → check', () => { expect(instalMode(addItem([], acc))).toBe('accesorios'); });
+  it('kit + accesorio → mixto', () => { expect(instalMode(addItem(addItem([], kit), acc))).toBe('mixto'); });
+  it('rebaje → oculto', () => { expect(instalMode(addItem([], reb))).toBe('oculto'); });
+  it('rebaje + accesorio → oculto', () => { expect(instalMode(addItem(addItem([], reb), acc))).toBe('oculto'); });
+  it('rebaje + kit + accesorio → oculto', () => {
+    expect(instalMode(addItem(addItem(addItem([], reb), kit), acc))).toBe('oculto');
   });
 });
 
