@@ -1,0 +1,36 @@
+---
+// Originales.astro — "Somos los creadores": sello completo + cómo reconocer un original.
+import SelloOriginal from './SelloOriginal.astro';
+import { SITE } from '../data/site';
+const tips = [
+  { t: 'Registro DDI Nº ' + SITE.registroDDI, d: 'Diseño registrado en Chile. Pide ver el respaldo: solo Ducha Segura® lo tiene.' },
+  { t: 'Pieza de fibra de vidrio de 3mm', d: 'Blanca, con textura antideslizante de fábrica y cantos redondeados.' },
+  { t: '3 años de garantía por escrito', d: 'Instalada por nuestros técnicos o por instaladores autorizados.' },
+];
+---
+<section class="section originales" id="originales">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Los originales</span>
+      <h2 class="h2">Creamos el rebaje de tina <span class="accent">patentado en Chile.</span></h2>
+      <p class="lead">Ducha Segura® fue diseñado por un arquitecto chileno y lleva más de 6 años y {SITE.instalaciones} instalaciones haciendo baños más seguros. Si no es Ducha Segura®, no es el original.</p>
+    </div>
+    <div class="reveal"><SelloOriginal /></div>
+    <h3 class="originales__sub">Cómo reconocer un Ducha Segura® original</h3>
+    <ul class="originales__tips">
+      {tips.map(x => (
+        <li><svg class="ic"><use href="#i-check" /></svg><div><strong>{x.t}</strong><span>{x.d}</span></div></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+.originales__sub{margin:40px 0 16px;font-family:var(--ds-display);font-size:22px;color:var(--ds-text-strong)}
+.originales__tips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.originales__tips{grid-template-columns:1fr}}
+.originales__tips li{display:flex;gap:12px;padding:18px;border:1px solid var(--ds-border);border-radius:var(--ds-radius-lg);background:var(--ds-bg-alt)}
+.originales__tips .ic{flex-shrink:0;width:24px;height:24px;color:var(--ds-blue);stroke-width:2.5}
+.originales__tips strong{display:block;font-size:18px;color:var(--ds-text-strong);margin-bottom:4px}
+.originales__tips span{font-size:17px;line-height:1.5;color:var(--ds-text)}
+</style>

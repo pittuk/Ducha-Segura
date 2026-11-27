@@ -1,0 +1,54 @@
+---
+// SelloOriginal.astro — Sello "Sistema original y patentado" (Registro DDI).
+// Texto en HTML (no imagen) con letra grande y alto contraste: público adulto mayor.
+// `full`: tarjeta completa (home). `compact`: medalla + titular + registro (fichas/QuickView).
+import { SITE } from '../data/site';
+interface Props { variant?: 'full' | 'compact' }
+const { variant = 'full' } = Astro.props;
+// id único por instancia: home puede tener la tarjeta y el QuickView a la vez.
+const arcId = `sello-arc-${Math.random().toString(36).slice(2, 8)}`;
+---
+<div class:list={['sello', `sello--${variant}`]} role="note" aria-label="Sistema original y patentado en Chile">
+  <svg class="sello__medal" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><path id={arcId}d="M100,100 m-66,0 a66,66 0 1,1 132,0 a66,66 0 1,1 -132,0" /></defs>
+    <circle cx="100" cy="100" r="96" fill="var(--ds-gold)" />
+    <circle cx="100" cy="100" r="86" fill="none" stroke="var(--ds-navy)" stroke-width="3" />
+    <circle cx="100" cy="100" r="48" fill="none" stroke="var(--ds-navy)" stroke-width="3" />
+    <text font-family="Poppins,system-ui,sans-serif" font-weight="800" font-size="19" letter-spacing="2" fill="var(--ds-navy)">
+      <textPath href={`#${arcId}`}startOffset="0">ORIGINAL · PATENTADO · ORIGINAL · PATENTADO ·</textPath>
+    </text>
+    <path d="M78 101 l15 15 l30 -32" fill="none" stroke="var(--ds-navy)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+  <div class="sello__body">
+    <p class="sello__title">Sistema original y patentado en Chile</p>
+    <p class="sello__reg">Registro DDI Nº {SITE.registroDDI}</p>
+    {variant === 'full' && (
+      <p class="sello__text">
+        <strong>No aceptes imitaciones.</strong> Exija el único sistema de rebaje de tina original con 6 años en el mercado, más de {SITE.instalaciones} instalaciones y 3 años de garantía.
+      </p>
+    )}
+  </div>
+</div>
+
+<style>
+.sello{display:flex;align-items:center;gap:28px;background:var(--ds-navy);color:#fff;border:3px solid var(--ds-gold);border-radius:var(--ds-radius-lg);padding:28px 36px;font-family:var(--ds-sans)}
+.sello p{margin:0}
+.sello__medal{flex-shrink:0;width:150px;height:150px}
+.sello__body{display:flex;flex-direction:column;gap:10px}
+.sello__title{font-family:var(--ds-display);font-weight:800;font-size:34px;line-height:1.1;letter-spacing:-.01em;text-transform:uppercase;color:var(--ds-gold)}
+.sello__reg{font-weight:800;font-size:22px;letter-spacing:.02em}
+.sello__text{font-size:20px;line-height:1.5;max-width:640px}
+@media (max-width:768px){
+  .sello--full{flex-direction:column;text-align:center;gap:16px;padding:24px 20px}
+  .sello--full .sello__medal{width:110px;height:110px}
+  .sello__title{font-size:26px}
+  .sello__reg{font-size:19px}
+  .sello__text{font-size:18px}
+}
+/* compact: una franja para fichas y QuickView */
+.sello--compact{gap:14px;padding:12px 16px;border-width:2px}
+.sello--compact .sello__medal{width:56px;height:56px}
+.sello--compact .sello__body{gap:4px}
+.sello--compact .sello__title{font-size:16px}
+.sello--compact .sello__reg{font-size:14px}
+</style>
