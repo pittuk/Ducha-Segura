@@ -30,20 +30,19 @@ const h = Math.round(w * 366 / 500);
 .sello p{margin:0}
 .sello__img{flex-shrink:0;display:block;height:auto}
 .sello__body{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
-.sello__title{font-family:var(--ds-display);font-weight:800;color:var(--ds-text-strong);line-height:1.2}
+.sello__title{font-family:var(--ds-display);font-weight:800;color:var(--ds-text-strong);line-height:1.2;text-wrap:balance}
 .sello__reg{display:inline-block;border-radius:999px;background:var(--ds-blue-soft);color:var(--ds-blue);font-weight:700;letter-spacing:.02em}
 
-/* full: tarjeta destacada en la home */
-.sello--full{gap:32px;padding:28px 36px;box-shadow:var(--ds-shadow-lg);border-left:6px solid var(--ds-blue)}
+/* full: tarjeta destacada en la home (columna derecha de "Los originales"): sello arriba, texto centrado */
+.sello--full{flex-direction:column;text-align:center;gap:16px;padding:28px 32px 32px;box-shadow:var(--ds-shadow-lg);border-top:6px solid var(--ds-blue)}
 .sello--full .sello__img{width:260px}
-.sello--full .sello__body{gap:12px}
+.sello--full .sello__body{align-items:center;gap:12px}
 .sello--full .sello__title{font-size:28px;letter-spacing:-.02em}
 .sello--full .sello__reg{padding:6px 14px;font-size:17px}
-.sello__text{font-size:19px;line-height:1.55;color:var(--ds-text);max-width:640px}
+.sello__text{font-size:19px;line-height:1.55;color:var(--ds-text);max-width:520px}
 .sello__text strong{color:var(--ds-red)}
 @media (max-width:768px){
-  .sello--full{flex-direction:column;text-align:center;gap:16px;padding:24px 20px;border-left-width:1px;border-top:6px solid var(--ds-blue)}
-  .sello--full .sello__body{align-items:center}
+  .sello--full{padding:24px 20px}
   .sello--full .sello__img{width:190px}
   .sello--full .sello__title{font-size:23px}
   .sello--full .sello__reg{font-size:15px}
