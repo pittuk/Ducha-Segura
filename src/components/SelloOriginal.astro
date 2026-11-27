@@ -9,7 +9,7 @@ interface Props { variant?: 'full' | 'compact' }
 const { variant = 'full' } = Astro.props;
 const img = asset('/images/sello-original.webp');
 // Tamaño también en atributos: si el CSS tarda en cargar, la imagen no se desborda.
-const w = variant === 'full' ? 180 : 72;
+const w = variant === 'full' ? 220 : 72;
 const h = Math.round(w * 366 / 500);
 ---
 <div class:list={['sello', `sello--${variant}`]}>
@@ -35,7 +35,7 @@ const h = Math.round(w * 366 / 500);
 
 /* full: tarjeta destacada en la home */
 .sello--full{gap:32px;padding:28px 36px;box-shadow:var(--ds-shadow-lg);border-left:6px solid var(--ds-blue)}
-.sello--full .sello__img{width:180px}
+.sello--full .sello__img{width:220px}
 .sello--full .sello__body{gap:12px}
 .sello--full .sello__title{font-size:28px;letter-spacing:-.02em}
 .sello--full .sello__reg{padding:6px 14px;font-size:17px}
@@ -44,7 +44,7 @@ const h = Math.round(w * 366 / 500);
 @media (max-width:768px){
   .sello--full{flex-direction:column;text-align:center;gap:16px;padding:24px 20px;border-left-width:1px;border-top:6px solid var(--ds-blue)}
   .sello--full .sello__body{align-items:center}
-  .sello--full .sello__img{width:150px}
+  .sello--full .sello__img{width:170px}
   .sello--full .sello__title{font-size:23px}
   .sello--full .sello__reg{font-size:15px}
   .sello__text{font-size:18px}
