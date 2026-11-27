@@ -11,11 +11,6 @@ const stats = [
   { n: `+${SITE.instalaciones}`, l: 'instalaciones' },
   { n: '3', l: 'años de garantía' },
 ];
-const tips = [
-  'Pide el Registro DDI Nº ' + SITE.registroDDI,
-  'Pieza de fibra de vidrio de 3mm con antideslizante de fábrica',
-  'Garantía de 3 años por escrito',
-];
 ---
 <section class="section ori" id="originales" aria-labelledby="ori-title">
   <div class="ori__bg" style={`background-image:url('${bgUrl}')`} aria-hidden="true"></div>
@@ -38,10 +33,6 @@ const tips = [
         {stats.map((s) => <li><b>{s.n}</b><span>{s.l}</span></li>)}
       </ul>
 
-      <p class="ori__sub">Cómo reconocer un Ducha Segura® original</p>
-      <ul class="ori__tips">
-        {tips.map((t) => <li><svg class="ic"><use href="#i-check" /></svg>{t}</li>)}
-      </ul>
 
       <a href="/catalogo/" class="btn btn--on-light btn--lg ori__cta"><span>Cotiza el original</span><svg class="ic"><use href="#i-arrow" /></svg></a>
     </div>
@@ -49,24 +40,24 @@ const tips = [
 </section>
 
 <style>
-.ori{padding:72px 0;position:relative;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 25% 50%,#0a4a78 0%,#06243d 45%,#03060f 85%);--gold:#F5C451;--gold-2:#D9A536}
+.ori{padding:56px 0;position:relative;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 25% 50%,#0a4a78 0%,#06243d 45%,#03060f 85%);--gold:#F5C451;--gold-2:#D9A536}
 .ori__bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.1}
 .ori__cols{position:relative;z-index:1;display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,56px);align-items:center}
 @media (max-width:900px){.ori{padding:56px 0}.ori__cols{grid-template-columns:1fr;gap:16px}}
 
 /* Sello con halo dorado y rayos que giran lento */
-.ori__media{position:relative;display:flex;justify-content:center;align-items:center;padding:24px 0}
+.ori__media{position:relative;display:flex;justify-content:center;align-items:center}
 @media (max-width:900px){.ori__media{max-width:300px;margin:0 auto;width:100%;padding:8px 0}}
 .ori__rays{position:absolute;inset:-12% -4%;border-radius:50%;background:repeating-conic-gradient(rgba(245,196,81,.16) 0deg 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:oriSpin 60s linear infinite}
 .ori__media::before{content:'';position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,rgba(245,196,81,.45),transparent 70%);filter:blur(20px)}
-.ori__seal{position:relative;width:100%;max-width:420px;height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.5));animation:oriFloat 6s ease-in-out infinite}
+.ori__seal{position:relative;width:100%;max-width:360px;height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.5));animation:oriFloat 6s ease-in-out infinite}
 @keyframes oriSpin{to{transform:rotate(360deg)}}
 @keyframes oriFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(1deg)}}
 @media (prefers-reduced-motion:reduce){.ori__rays,.ori__seal{animation:none}}
 
 .ori__body{display:flex;flex-direction:column;align-items:flex-start}
 @media (max-width:900px){.ori__body{align-items:center;text-align:center}}
-.ori__title{margin:10px 0 0;font-family:var(--ds-display);font-weight:800;font-size:clamp(34px,4.2vw,54px);line-height:1.05;letter-spacing:-.03em;color:#fff}
+.ori__title{margin:10px 0 0;font-family:var(--ds-display);font-weight:800;font-size:clamp(32px,3.6vw,46px);line-height:1.05;letter-spacing:-.03em;color:#fff}
 .ori__title span{display:block;background:linear-gradient(180deg,#FBE29A,var(--gold) 45%,var(--gold-2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .ori__reg{margin:18px 0 0;display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 20px;border:1.5px solid var(--gold);border-radius:var(--ds-radius-lg);background:rgba(245,196,81,.08);font-size:15px}
 @media (max-width:900px){.ori__reg{align-items:center}}
@@ -80,10 +71,5 @@ const tips = [
 .ori__stats b{font-family:var(--ds-tnum);font-weight:800;font-size:clamp(30px,3.4vw,44px);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
 .ori__stats span{margin-top:6px;font-size:14px;color:rgba(255,255,255,.8)}
 
-.ori__sub{margin:22px 0 8px;font-family:var(--ds-display);font-weight:700;font-size:18px}
-.ori__tips{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.ori__tips li{display:flex;align-items:center;gap:10px;font-size:16px;color:rgba(255,255,255,.9)}
-@media (max-width:900px){.ori__tips li{justify-content:center;text-align:left}}
-.ori__tips .ic{flex-shrink:0;width:18px;height:18px;stroke-width:2.5;color:var(--gold)}
 .ori__cta{margin-top:24px}
 </style>
