@@ -1,16 +1,19 @@
 ---
 // SelloOriginal.astro — Sello "Sistema original y patentado" (Registro DDI).
-// Texto en HTML (no imagen) con letra grande: público adulto mayor. Sin caja; va sobre fondo blanco
-// porque la imagen del sello (jpg original del cliente) trae fondo blanco.
+// Texto en HTML (no imagen) con letra grande: público adulto mayor.
+// Tarjeta blanca (la imagen del sello trae fondo blanco) con el estilo de las cards del sitio.
 // `full`: sello + texto completo (home). `compact`: sello chico + titular + registro (fichas/QuickView).
 import { SITE } from '../data/site';
 import { asset } from '../lib/asset';
 interface Props { variant?: 'full' | 'compact' }
 const { variant = 'full' } = Astro.props;
 const img = asset('/images/sello-original.webp');
+// Tamaño también en atributos: si el CSS tarda en cargar, la imagen no se desborda.
+const w = variant === 'full' ? 180 : 72;
+const h = Math.round(w * 366 / 500);
 ---
 <div class:list={['sello', `sello--${variant}`]}>
-  <img class="sello__img" src={img} alt="Sello Original · Patentado en Chile" width="500" height="366" loading="lazy" />
+  <img class="sello__img" src={img} alt="Sello Original · Patentado en Chile" width={w} height={h} loading="lazy" />
   <div class="sello__body">
     <p class="sello__title">Sistema original y patentado en Chile</p>
     <p class="sello__reg">Registro DDI Nº {SITE.registroDDI}</p>
@@ -23,26 +26,34 @@ const img = asset('/images/sello-original.webp');
 </div>
 
 <style>
-.sello{display:flex;align-items:center;gap:40px;font-family:var(--ds-sans)}
+.sello{display:flex;align-items:center;background:#fff;border:1px solid var(--ds-border);border-radius:var(--ds-radius-lg);font-family:var(--ds-sans)}
 .sello p{margin:0}
-.sello__img{flex-shrink:0;width:280px;height:auto}
-.sello__body{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.sello__title{font-family:var(--ds-display);font-weight:800;font-size:32px;line-height:1.15;letter-spacing:-.02em;color:var(--ds-text-strong)}
-.sello__reg{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--ds-blue-soft);color:var(--ds-blue);font-weight:700;font-size:18px;letter-spacing:.02em}
-.sello__text{font-size:20px;line-height:1.55;color:var(--ds-text);max-width:620px}
+.sello__img{flex-shrink:0;display:block;height:auto}
+.sello__body{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.sello__title{font-family:var(--ds-display);font-weight:800;color:var(--ds-text-strong);line-height:1.2}
+.sello__reg{display:inline-block;border-radius:999px;background:var(--ds-blue-soft);color:var(--ds-blue);font-weight:700;letter-spacing:.02em}
+
+/* full: tarjeta destacada en la home */
+.sello--full{gap:32px;padding:28px 36px;box-shadow:var(--ds-shadow-lg);border-left:6px solid var(--ds-blue)}
+.sello--full .sello__img{width:180px}
+.sello--full .sello__body{gap:12px}
+.sello--full .sello__title{font-size:28px;letter-spacing:-.02em}
+.sello--full .sello__reg{padding:6px 14px;font-size:17px}
+.sello__text{font-size:19px;line-height:1.55;color:var(--ds-text);max-width:640px}
 .sello__text strong{color:var(--ds-red)}
 @media (max-width:768px){
-  .sello--full{flex-direction:column;text-align:center;gap:20px}
+  .sello--full{flex-direction:column;text-align:center;gap:16px;padding:24px 20px;border-left-width:1px;border-top:6px solid var(--ds-blue)}
   .sello--full .sello__body{align-items:center}
-  .sello--full .sello__img{width:220px}
-  .sello__title{font-size:25px}
-  .sello__reg{font-size:16px}
+  .sello--full .sello__img{width:150px}
+  .sello--full .sello__title{font-size:23px}
+  .sello--full .sello__reg{font-size:15px}
   .sello__text{font-size:18px}
 }
-/* compact: fila para fichas y QuickView */
-.sello--compact{gap:14px}
-.sello--compact .sello__img{width:84px}
-.sello--compact .sello__body{gap:6px}
-.sello--compact .sello__title{font-size:16px;letter-spacing:0}
-.sello--compact .sello__reg{font-size:13px;padding:3px 10px}
+
+/* compact: fila discreta para fichas y QuickView */
+.sello--compact{gap:12px;padding:10px 16px 10px 10px;max-width:440px}
+.sello--compact .sello__img{width:72px}
+.sello--compact .sello__body{gap:5px}
+.sello--compact .sello__title{font-size:15px}
+.sello--compact .sello__reg{padding:3px 10px;font-size:13px}
 </style>
