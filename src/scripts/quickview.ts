@@ -27,6 +27,9 @@ function openQV(el: HTMLElement): void {
   if (cat) cat.textContent = GRUPO[d.qvGrupo || ''] || '';
   const extract = document.getElementById('qvExtract');
   if (extract) { extract.textContent = d.qvExtract || ''; (extract as HTMLElement).style.display = d.qvExtract ? '' : 'none'; }
+  // Sello "original y patentado": solo productos con la pieza (rebajes y kits), no accesorios.
+  const sello = document.getElementById('qvSello');
+  if (sello) sello.style.display = coversFull ? '' : 'none';
   const ficha = document.getElementById('qvFicha') as HTMLAnchorElement | null;
   if (ficha) ficha.href = `/producto/${d.qvSlug}/`;
   const add = document.getElementById('qvAdd');

@@ -32,7 +32,7 @@ export function organizationGraph(site: URL): JsonLdNode[] {
       logo: abs(site, '/images/Ducha segura logo azul.png'),
       image: abs(site, '/images/Ducha segura logo azul.png'),
       description:
-        'Rebajes de tina para acceso seguro al baño. Producto nacional patentado, instalación a domicilio y garantía de 3 años.',
+        'Rebajes de tina para acceso seguro al baño. Sistema original y patentado en Chile, instalación a domicilio y garantía de 3 años.',
       email: 'contacto@duchasegura.cl',
       telephone: '+56 9 3404 4939',
       address: {

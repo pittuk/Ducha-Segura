@@ -23,10 +23,14 @@ export const SITE = {
   phoneNumber: '+56934044939',
   phoneDisplay: '+56 9 3404 4939',
   phoneNote: 'Solo llamadas',
+  // Registro de diseño industrial (INAPI) que respalda el sello "Original y patentado".
+  registroDDI: '2022-A-9973',
+  instalaciones: '17.000',
 };
 
 // Mensajes rotativos del topbar. Copiados de legacy/index.html (const topbarMessages, ~1372–1376).
 export const TOPBAR_MESSAGES: string[] = [
+  `Sistema original y patentado · Registro DDI Nº ${SITE.registroDDI} · No aceptes imitaciones`,
   '20% de descuento en rebaje de tina pagando con Banco de Chile',
   'Hasta 24 cuotas sin interés con tarjeta de crédito',
   'Servicios en RM, Valparaíso, Biobío y otras regiones',

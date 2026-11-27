@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Prose from '../../components/Prose.astro';
 import ProductoCard from '../../components/ProductoCard.astro';
+import SelloOriginal from '../../components/SelloOriginal.astro';
 import { PRODUCTOS, type Producto } from '../../data/productos';
 import { SITE } from '../../data/site';
 import { clp } from '../../lib/format';
@@ -83,8 +84,8 @@ const schema = [
           </div>
           <ul class="ficha__trust">
             <li><svg class="ic"><use href="#i-check" /></svg>{p.grupo === 'rebaje' ? 'Garantía 3 años' : 'Garantía mínima legal'}</li>
-            <li><svg class="ic"><use href="#i-check" /></svg>Producto nacional patentado</li>
           </ul>
+          {p.grupo !== 'accesorio' && <div class="ficha__sello"><SelloOriginal /></div>}
         </div>
       </div>
 
@@ -125,6 +126,7 @@ const schema = [
     .ficha__iva{margin-top:-8px;font-size:12px;font-weight:600;color:var(--ds-text);text-transform:uppercase;letter-spacing:.05em}
     .ficha__short{margin:0;font-size:15px;line-height:1.55;color:var(--ds-text)}
     .ficha__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+    .ficha__sello{margin-top:16px}
     .ficha__trust{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:8px}
     .ficha__trust li{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ds-text)}
     .ficha__trust .ic{width:16px;height:16px;color:var(--ds-blue);stroke-width:2.5}

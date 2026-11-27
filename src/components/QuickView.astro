@@ -1,6 +1,7 @@
 ---
 // Modal de vista rápida de producto. Los campos se rellenan por JS (scripts/quickview.ts)
 // sobre estos nodos del template (no innerHTML), por eso los estilos scoped sí aplican.
+import SelloOriginal from './SelloOriginal.astro';
 ---
 <div class="qv-backdrop" id="qvBackdrop"></div>
 <aside class="qv" id="qv" role="dialog" aria-modal="true" aria-label="Vista rápida del producto">
@@ -16,8 +17,8 @@
     <p class="qv__extract" id="qvExtract"></p>
     <ul class="qv__trust">
       <li><svg class="ic"><use href="#i-check" /></svg>Garantía 3 años</li>
-      <li><svg class="ic"><use href="#i-check" /></svg>Producto nacional patentado</li>
     </ul>
+    <div class="qv__sello" id="qvSello"><SelloOriginal /></div>
     <div class="qv__actions">
       <button class="btn btn--primary" type="button" id="qvAdd"><svg class="ic"><use href="#i-plus" /></svg><span>Agregar a la cotización</span></button>
       <a class="btn btn--secondary" id="qvFicha" href="#">Ver ficha completa</a>
@@ -45,6 +46,7 @@
   .qv__price{font-family:var(--ds-tnum);font-weight:700;font-size:26px;color:var(--ds-blue);font-variant-numeric:tabular-nums}
   .qv__desc{margin:0;font-size:14px;line-height:1.55;color:var(--ds-text)}
   .qv__extract{margin:0;font-size:13px;line-height:1.6;color:var(--ds-text)}
+  .qv__sello{margin-top:10px}
   .qv__trust{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
   .qv__trust li{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ds-text)}
   .qv__trust .ic{width:15px;height:15px;color:var(--ds-blue);stroke-width:2.5}

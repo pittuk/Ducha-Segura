@@ -10,6 +10,7 @@ import Header from '../components/Header.astro';
 import PrefooterCta from '../components/PrefooterCta.astro';
 import Footer from '../components/Footer.astro';
 import WhatsappFab from '../components/WhatsappFab.astro';
+import SelloFlotante from '../components/SelloFlotante.astro';
 import Toast from '../components/Toast.astro';
 import QuoteDrawer from '../components/QuoteDrawer.astro';
 import QuickView from '../components/QuickView.astro';
@@ -31,7 +32,7 @@ interface Props {
 
 const {
   title,
-  description = 'Ducha Segura® — Rebajes de tina para acceso seguro. Producto nacional patentado. Garantía 3 años.',
+  description = 'Ducha Segura® — Rebajes de tina para acceso seguro. Sistema original y patentado en Chile. Garantía 3 años.',
   ogImage = '/images/og-default.png',
   hidePrefooter = false,
   schema,
@@ -68,6 +69,21 @@ const jsonLd = {
     function promoToggle() { document.documentElement.classList.toggle('promo', Date.now() < promoEnds); }
     promoToggle();
     if (!window.__promoBound) { window.__promoBound = true; document.addEventListener('astro:after-swap', promoToggle); }
+  </script>
+  <!-- Aviso flotante "Original y patentado" (SelloFlotante): si se cerró, clase `sello-off` en <html>
+       durante la sesión. Igual que `promo`, se reaplica tras cada swap (Astro reemplaza <html>). -->
+  <script is:inline>
+    (function () {
+      function selloToggle() { try { document.documentElement.classList.toggle('sello-off', sessionStorage.getItem('ds_sello_off') === '1'); } catch (e) {} }
+      selloToggle();
+      if (window.__selloBound) return; window.__selloBound = true;
+      document.addEventListener('astro:after-swap', selloToggle);
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest || !e.target.closest('[data-sello-close]')) return;
+        try { sessionStorage.setItem('ds_sello_off', '1'); } catch (err) {}
+        document.documentElement.classList.add('sello-off');
+      });
+    })();
   </script>
   <!-- Terceros (GTM + TikTok Pixel) fuera de la ruta crítica.
        ponytail: arrancan en la primera interacción o 1,5 s después de `load`, lo que ocurra
@@ -147,6 +163,7 @@ const jsonLd = {
   {!hidePrefooter && <PrefooterCta />}
   <Footer />
   <WhatsappFab />
+  <SelloFlotante />
   <Toast />
   <QuoteDrawer />
   <QuickView />

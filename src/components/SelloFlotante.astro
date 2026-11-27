@@ -1,0 +1,47 @@
+---
+// SelloFlotante.astro — Aviso fijo abajo a la izquierda (WhatsApp va a la derecha) con el sello
+// oficial. Lleva a la sección #originales del home. Se puede cerrar: queda oculto en la sesión
+// (clase `sello-off` en <html>, que sobrevive a los swaps de View Transitions; ver BaseLayout).
+import { SITE } from '../data/site';
+import { asset } from '../lib/asset';
+const sello = asset('/images/sello-original.webp');
+---
+<div class="sflot" id="selloFlotante">
+  <a class="sflot__link" href="/#originales" aria-label={`Sistema original y patentado en Chile, Registro DDI Nº ${SITE.registroDDI}. Ver más`}>
+    <img class="sflot__img" src={sello} alt="" width="84" height="61" />
+    <span class="sflot__txt">
+      <b>Original y patentado</b>
+      <span>Registro DDI Nº {SITE.registroDDI}</span>
+      <em>No aceptes imitaciones</em>
+    </span>
+  </a>
+  <button class="sflot__close" type="button" data-sello-close aria-label="Cerrar aviso">
+    <svg class="ic"><use href="#i-close" /></svg>
+  </button>
+</div>
+
+<style>
+.sflot{position:fixed;left:24px;bottom:28px;z-index:39;display:flex;align-items:center;background:linear-gradient(135deg,#0a3a60,#03182b);border:1px solid rgba(245,196,81,.55);border-radius:var(--ds-radius-lg);box-shadow:0 12px 34px rgba(0,0,0,.35),0 0 24px rgba(245,196,81,.18);animation:sflotIn .5s cubic-bezier(.2,.8,.2,1) 1.2s both}
+:global(html.sello-off) .sflot{display:none}
+.sflot__link{display:flex;align-items:center;gap:12px;padding:10px 34px 10px 10px;color:#fff;text-decoration:none}
+.sflot__img{width:84px;height:auto;flex-shrink:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4));transition:transform .2s}
+.sflot__link:hover .sflot__img{transform:rotate(-6deg) scale(1.06)}
+.sflot__txt{display:flex;flex-direction:column;line-height:1.25}
+.sflot__txt b{font-family:var(--ds-display);font-weight:800;font-size:16px;color:#F5C451}
+.sflot__txt span{font-size:13px;font-weight:600}
+.sflot__txt em{font-style:normal;font-size:12px;opacity:.8;margin-top:2px}
+.sflot__close{position:absolute;top:6px;right:6px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);border-radius:50%}
+.sflot__close:hover{color:#fff;background:rgba(255,255,255,.12)}
+.sflot__close .ic{width:14px;height:14px;stroke-width:2.5}
+@keyframes sflotIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sflot{animation:none}}
+/* Móvil: versión chica (sello + 2 líneas) para no tapar contenido ni chocar con WhatsApp */
+@media (max-width:768px){
+  .sflot{left:12px;bottom:18px}
+  .sflot__link{gap:8px;padding:6px 28px 6px 6px}
+  .sflot__img{width:52px}
+  .sflot__txt b{font-size:13px}
+  .sflot__txt span{font-size:11px}
+  .sflot__txt em{display:none}
+}
+</style>

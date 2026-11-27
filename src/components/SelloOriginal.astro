@@ -1,0 +1,23 @@
+---
+// SelloOriginal.astro — Fila compacta "Sistema original y patentado" (Registro DDI) para la
+// ficha de producto y el QuickView. La versión grande vive en Originales.astro (home).
+import { SITE } from '../data/site';
+import { asset } from '../lib/asset';
+const img = asset('/images/sello-original.webp');
+---
+<a class="sello" href="/#originales">
+  <img class="sello__img" src={img} alt="Sello Original · Patentado en Chile" width="72" height="52" loading="lazy" />
+  <span class="sello__body">
+    <span class="sello__title">Sistema original y patentado en Chile</span>
+    <span class="sello__reg">Registro DDI Nº {SITE.registroDDI}</span>
+  </span>
+</a>
+
+<style>
+.sello{display:flex;align-items:center;gap:16px;max-width:460px;padding:14px 22px 14px 14px;background:#fff;border:1px solid var(--ds-border);border-radius:var(--ds-radius-lg);text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.sello:hover{border-color:#e2b84a;box-shadow:0 4px 16px rgba(217,165,54,.18)}
+.sello__img{flex-shrink:0;display:block;width:72px;height:auto}
+.sello__body{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.sello__title{font-family:var(--ds-display);font-weight:700;font-size:15px;line-height:1.3;letter-spacing:.01em;color:var(--ds-text-strong)}
+.sello__reg{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--ds-blue-soft);color:var(--ds-blue);font-weight:700;font-size:13px;letter-spacing:.02em}
+</style>
