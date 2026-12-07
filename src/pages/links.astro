@@ -1,0 +1,188 @@
+---
+// links.astro — Página "link en bio" (tipo Linktree) para poner en las redes sociales.
+// Distribuye hacia las áreas clave del sitio, WhatsApp y las redes. Layout en modo `bare`
+// (sin header/footer, noindex, fuera del sitemap) pero con GTM/TikTok activos.
+// Tip: en cada red usar /links?utm_source=instagram (etc.) para medir de dónde llega el tráfico.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import { asset } from '../lib/asset';
+import { DISCOUNTS, BANCO_LABELS } from '../lib/pricing';
+
+// Descuento máximo y quién lo da, desde pricing.ts (no hardcodear el 20%).
+const maxDcto = Math.max(...Object.values(DISCOUNTS));
+const maxDctoBy = (Object.keys(DISCOUNTS) as (keyof typeof DISCOUNTS)[])
+  .filter((b) => DISCOUNTS[b] === maxDcto).map((b) => BANCO_LABELS[b]).join(' y ');
+const coverUrl = asset('/images/rebajes/rebaje tina tradicional despues ducha segura-sm.webp');
+const cotizaImg = asset('/images/rebajes/Rebaje Tina Tradicional.webp');
+const promoImg = asset('/images/rebajes/rebaje-tina-jacuzzi-20-descuento.webp');
+
+const wa = `${SITE.whatsappUrl}?text=${encodeURIComponent('Hola, vengo de sus redes y quiero información sobre el rebaje de tina.')}`;
+
+const LINKS = [
+  { href: '/rebaje-de-tina', icon: 'i-shield', title: 'Rebajes de tina', sub: 'Entra a la ducha sin levantar la pierna' },
+  { href: '/tipos-de-tina', icon: 'i-ruler', title: '¿Cuál es tu tipo de tina?', sub: 'Descubre qué rebaje te sirve' },
+  { href: '/instalacion-de-rebaje-de-tina', icon: 'i-wrench', title: 'Cómo instalamos', sub: 'En menos de 2 horas, garantía 3 años' },
+  { href: '/accesorios', icon: 'i-droplet', title: 'Accesorios de seguridad', sub: 'Barras, asientos y más' },
+  { href: '/kits', icon: 'i-zap', title: 'Kits para instalar tú mismo', sub: 'Todo lo necesario para hacerlo tú' },
+  { href: '/convenios', icon: 'i-medal', title: 'Convenios y descuentos', sub: 'Bancos, seguros y cajas de compensación' },
+  { href: '/blog', icon: 'i-info', title: 'Blog y guías', sub: 'Consejos para un baño seguro' },
+];
+
+const SOCIALS = [
+  { href: 'https://instagram.com/duchasegura_', icon: 'i-instagram', label: 'Instagram' },
+  { href: 'https://facebook.com/Ducha-Segura-699654674213794', icon: 'i-facebook', label: 'Facebook' },
+  { href: 'https://linkedin.com/company/ducha-segura', icon: 'i-linkedin', label: 'LinkedIn' },
+  { href: 'https://twitter.com/duchasegura_', icon: 'i-x', label: 'X / Twitter' },
+];
+---
+<BaseLayout
+  title="Ducha Segura® · Links"
+  description="Cotiza tu rebaje de tina, conoce nuestros productos y escríbenos por WhatsApp."
+  bare
+>
+  <div class="lk">
+    <div class="lk__cover" style={`background-image:url('${coverUrl}')`} aria-hidden="true"></div>
+    <div class="lk__glow" aria-hidden="true"></div>
+    <div class="lk__wrap">
+      <header class="lk__head" style="--i:0">
+        <a href="/" class="lk__logo" aria-label="Ir a duchasegura.cl">
+          <img src={asset('/images/Ducha segura logo blanco.png')} alt="Ducha Segura®" height="88" />
+        </a>
+        <p class="lk__tag">Rebajes de tina para un acceso seguro a la ducha</p>
+        <div class="lk__top-socials">
+          {SOCIALS.map((s) => (
+            <a href={s.href} target="_blank" rel="noopener" aria-label={s.label}><svg class="ic"><use href={`#${s.icon}`} /></svg></a>
+          ))}
+        </div>
+        <p class="lk__badge"><svg class="ic"><use href="#i-check" /></svg> Original y patentado · {SITE.instalaciones}+ instalaciones</p>
+      </header>
+
+      <a href={wa} target="_blank" rel="noopener" class="lk__wa" style="--i:1">
+        <svg class="ic"><use href="#i-whatsapp" /></svg>
+        <span><strong>Escríbenos por WhatsApp</strong><small>Te respondemos y cotizamos al tiro</small></span>
+      </a>
+
+      <a href="/cotizar" class="lk__feat" style="--i:2">
+        <img src={cotizaImg} alt="Tina con rebaje Ducha Segura instalado" width="480" height="268" loading="eager" />
+        <span class="lk__feat-body">
+          <span class="lk__text"><strong>Cotiza tu rebaje de tina</strong><small>Rápido y sin compromiso</small></span>
+          <span class="lk__feat-cta">Cotizar <svg class="ic"><use href="#i-arrow" /></svg></span>
+        </span>
+      </a>
+
+      <a href="/convenios" class="lk__promo" style={`--i:3;background-image:url('${promoImg}')`}>
+        <span class="lk__promo-kick">Hasta</span>
+        <span class="lk__promo-num">{maxDcto}<small>%</small> <em>dcto.</em></span>
+        <span class="lk__promo-txt">en tu rebaje de tina con {maxDctoBy}</span>
+        <span class="lk__promo-cta">Ver convenios <svg class="ic"><use href="#i-arrow" /></svg></span>
+      </a>
+
+      <nav class="lk__list" aria-label="Enlaces">
+        {LINKS.map((l, n) => (
+          <a href={l.href} class="lk__item" style={`--i:${n + 4}`}>
+            <span class="lk__icon"><svg class="ic"><use href={`#${l.icon}`} /></svg></span>
+            <span class="lk__text"><strong>{l.title}</strong><small>{l.sub}</small></span>
+            <svg class="ic lk__arrow" aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+        ))}
+        <a href={`tel:${SITE.phoneNumber}`} class="lk__item" style={`--i:${LINKS.length + 4}`}>
+          <span class="lk__icon"><svg class="ic"><use href="#i-phone" /></svg></span>
+          <span class="lk__text"><strong>Llámanos</strong><small>{SITE.phoneDisplay} · {SITE.phoneNote}</small></span>
+          <svg class="ic lk__arrow" aria-hidden="true"><use href="#i-arrow" /></svg>
+        </a>
+      </nav>
+
+      <div class="lk__socials" style={`--i:${LINKS.length + 5}`}>
+        {SOCIALS.map((s) => (
+          <a href={s.href} target="_blank" rel="noopener" aria-label={s.label}><svg class="ic"><use href={`#${s.icon}`} /></svg></a>
+        ))}
+      </div>
+
+      <a href="/" class="lk__site" style={`--i:${LINKS.length + 6}`}>duchasegura.cl</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .lk{position:relative;min-height:100svh;overflow:hidden;color:#fff;
+    background:linear-gradient(160deg,var(--ds-blue-dark) 0%,#014a7c 55%,var(--ds-blue) 100%)}
+  .lk__glow{position:absolute;inset:-20% -30% auto;height:70%;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(255,255,255,.18),transparent 70%)}
+  .lk__cover{position:absolute;inset:0 0 auto;max-width:640px;margin:0 auto;height:300px;background:center 60%/cover no-repeat;opacity:.55;
+    -webkit-mask-image:radial-gradient(ellipse 70% 100% at 50% 0,#000 45%,transparent);mask-image:radial-gradient(ellipse 70% 100% at 50% 0,#000 45%,transparent)}
+  .lk__cover::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,46,77,.35),rgba(1,46,77,.85))}
+  .lk__wrap{position:relative;max-width:480px;margin:0 auto;padding:48px 20px 32px;display:flex;flex-direction:column;gap:14px}
+
+  .lk__head{text-align:center;margin-bottom:10px}
+  .lk__logo img{height:88px;width:auto;margin:0 auto}
+  .lk__tag{margin:14px 0 10px;font:600 1.05rem/1.4 var(--ds-display);color:rgba(255,255,255,.92)}
+  .lk__top-socials{display:flex;justify-content:center;gap:6px;margin:0 0 14px}
+  .lk__top-socials a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;transition:background-color .2s,transform .2s}
+  .lk__top-socials a:hover{background:rgba(255,255,255,.15);transform:translateY(-2px)}
+  .lk__top-socials .ic{width:24px;height:24px}
+  .lk__badge{display:inline-flex;align-items:center;gap:6px;margin:0;padding:6px 12px;border-radius:999px;
+    font-size:.8rem;font-weight:600;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+  .lk__badge .ic{width:14px;height:14px}
+
+  .lk__wa,.lk__item{display:flex;align-items:center;gap:14px;border-radius:var(--ds-radius-lg);text-decoration:none;color:inherit;
+    transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease}
+  .lk__wa{padding:18px 20px;background:var(--ds-green-wa);color:#06331a;box-shadow:0 10px 28px rgba(37,211,102,.35)}
+  .lk__wa .ic{width:30px;height:30px;flex:none}
+  .lk__wa:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(37,211,102,.45)}
+
+  .lk__feat{display:block;overflow:hidden;border-radius:var(--ds-radius-lg);background:#fff;color:var(--ds-blue-dark);
+    text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.22);transition:transform .2s ease,box-shadow .2s ease}
+  .lk__feat img{display:block;width:100%;height:150px;object-fit:cover;object-position:center 70%;transition:transform .4s ease}
+  .lk__feat-body{display:flex;align-items:center;gap:12px;padding:14px 16px}
+  .lk__feat-cta{display:inline-flex;align-items:center;gap:6px;flex:none;padding:9px 14px;border-radius:999px;
+    background:var(--ds-blue);color:#fff;font-weight:700;font-size:.88rem}
+  .lk__feat-cta .ic{width:16px;height:16px}
+  .lk__feat:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(0,0,0,.28)}
+  .lk__feat:hover img{transform:scale(1.04)}
+
+  .lk__promo{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:20px 20px 18px;overflow:hidden;
+    border-radius:var(--ds-radius-lg);color:#fff;text-decoration:none;background:right center/cover no-repeat;
+    border:1px solid rgba(255,255,255,.25);isolation:isolate;transition:transform .2s ease}
+  .lk__promo::before{content:'';position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(90deg,rgba(1,46,77,.97) 0%,rgba(1,46,77,.9) 50%,rgba(1,46,77,.2) 100%)}
+  .lk__promo:hover{transform:translateY(-2px)}
+  .lk__promo-kick{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+  .lk__promo-num{font:800 3rem/1 var(--ds-display);letter-spacing:-.03em}
+  .lk__promo-num small{font-size:1.6rem}
+  .lk__promo-num em{font-style:normal;font-size:1.1rem;font-weight:700;letter-spacing:0}
+  .lk__promo-txt{max-width:60%;font-size:.88rem;line-height:1.35}
+  .lk__promo-cta{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:8px 14px;border-radius:999px;
+    background:#fff;color:var(--ds-blue-dark);font-weight:700;font-size:.85rem}
+  .lk__promo-cta .ic{width:15px;height:15px;transition:transform .2s ease}
+  .lk__promo:hover .lk__promo-cta .ic{transform:translateX(3px)}
+
+  .lk__list{display:flex;flex-direction:column;gap:10px}
+  .lk__item{padding:14px 16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .lk__item:hover{background:#fff;color:var(--ds-blue-dark);transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .lk__icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.14)}
+  .lk__item:hover .lk__icon{background:var(--ds-blue-soft);color:var(--ds-blue)}
+  .lk__icon .ic{width:20px;height:20px}
+
+  .lk__text,.lk__wa span{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+  .lk__text strong,.lk__wa strong{font:700 1rem/1.25 var(--ds-display)}
+  .lk__text small,.lk__wa small{font-size:.82rem;opacity:.8}
+  .lk__arrow{width:18px;height:18px;flex:none;opacity:.6;transition:transform .2s ease}
+  .lk__item:hover .lk__arrow{transform:translateX(3px);opacity:1}
+
+  .lk__socials{display:flex;justify-content:center;gap:12px;margin-top:12px}
+  .lk__socials a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#fff;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);transition:background-color .2s,color .2s,transform .2s}
+  .lk__socials a:hover{background:#fff;color:var(--ds-blue);transform:translateY(-2px)}
+  .lk__socials .ic{width:20px;height:20px}
+  .lk__site{align-self:center;font-size:.85rem;color:rgba(255,255,255,.7);text-decoration:none;letter-spacing:.04em}
+  .lk__site:hover{color:#fff}
+
+  .lk a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+  /* Entrada escalonada */
+  .lk__wrap > *{animation:lk-in .5s ease both;animation-delay:calc(var(--i,0) * 50ms)}
+  .lk__list > *{animation:lk-in .5s ease both;animation-delay:calc(var(--i,0) * 50ms)}
+  @keyframes lk-in{from{opacity:0;transform:translateY(12px)}}
+  @media (prefers-reduced-motion:reduce){.lk *{animation:none!important;transition:none!important}}
+</style>
