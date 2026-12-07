@@ -14,5 +14,5 @@ export default defineConfig({
   // El CSS es chico y gzipea bien; el trade-off (no cachear CSS entre páginas) lo compensa
   // el foco en LCP de landing. Ver ronda 3 SEO móvil.
   build: { inlineStylesheets: 'always' },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/links/') })],
 });

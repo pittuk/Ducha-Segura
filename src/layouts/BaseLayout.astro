@@ -28,6 +28,7 @@ interface Props {
   schema?: JsonLdNode | JsonLdNode[];   // nodos JSON-LD propios de la página (Product, FAQPage, etc.)
   preloadImage?: string;   // ruta /public de la imagen LCP above-the-fold (ej. fondo del hero) → preload
   preloadImageMobile?: string;   // variante móvil de la imagen LCP → preload solo en pantallas chicas
+  bare?: boolean;   // página "link en bio" (/links): sin topbar/header/footer/flotantes y noindex
 }
 
 const {
@@ -38,6 +39,7 @@ const {
   schema,
   preloadImage,
   preloadImageMobile,
+  bare = false,
 } = Astro.props;
 
 // El fondo del hero es un background-image (se descubre tarde) → preload explícito para el LCP.
@@ -123,6 +125,7 @@ const jsonLd = {
   </script>
   <meta name="description" content={description} />
   <meta name="theme-color" content="#0072C0" />
+  {bare && <meta name="robots" content="noindex, follow" />}
   <title>{title}</title>
   <link rel="canonical" href={canonical} />
   <link rel="icon" type="image/png" href="/images/favicon.png" />
@@ -154,16 +157,16 @@ const jsonLd = {
   <!-- End Google Tag Manager (noscript) -->
   <a href="#main" class="skip-link">Saltar al contenido principal</a>
   <Icons />
-  <PromoBar />
-  <Topbar />
-  <Header />
+  {!bare && <><PromoBar /><Topbar /><Header /></>}
   <main id="main">
     <slot />
   </main>
-  {!hidePrefooter && <PrefooterCta />}
-  <Footer />
-  <WhatsappFab />
-  <SelloFlotante />
+  {!bare && <>
+    {!hidePrefooter && <PrefooterCta />}
+    <Footer />
+    <WhatsappFab />
+    <SelloFlotante />
+  </>}
   <Toast />
   <QuoteDrawer />
   <QuickView />
